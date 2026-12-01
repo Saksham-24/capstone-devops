@@ -1,0 +1,15 @@
+[
+  {
+    "labels": {
+      "alertname": "TaskApiHighErrorRate",
+      "severity": "critical",
+      "track": "canary"
+    },
+    "annotations": {
+      "summary": "canary error rate 11.96% > 5%"
+    },
+    "status": {
+      "state": "active"
+    }
+  }
+]

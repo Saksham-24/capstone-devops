@@ -1,0 +1,5 @@
+---
+platform_dir: /opt/capstone-devops-platform
+repo_url: https://github.com/Saksham-24/capstone-devops-platform.git
+k8s_namespace: taskapi
+vault_addr: http://127.0.0.1:8200

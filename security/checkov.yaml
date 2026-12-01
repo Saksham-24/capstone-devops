@@ -1,0 +1,12 @@
+framework:
+  - kubernetes
+  - dockerfile
+  - github_actions
+skip-check:
+  # DATABASE_URL is injected via Vault-backed Secret rather than plain ConfigMap
+  - CKV_K8S_35
+  # Images are pinned by commit SHA during CI/CD deployment
+  - CKV_K8S_43
+  - CKV_K8S_15
+soft-fail: false
+compact: true

@@ -1,0 +1,52 @@
+{
+  "title": "TaskAPI Platform Overview",
+  "uid": "capstone-taskapi-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request Rate by Track (req/s)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (track) (rate(http_requests_total[1m]))",
+          "legendFormat": "{{track}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "5xx Error Ratio (%)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "100 * taskapi:error_ratio:rate1m",
+          "legendFormat": "{{track}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "P95 Latency (ms)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "1000 * taskapi:latency_p95:rate1m",
+          "legendFormat": "{{track}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Healthy Replicas",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "count(up{job=~\"taskapi.*\"} == 1)"
+        }
+      ]
+    }
+  ]
+}

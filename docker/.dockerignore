@@ -1,0 +1,14 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.coverage
+*.db
+.env
+venv
+.venv
+backups
+offsite_backups
+reports

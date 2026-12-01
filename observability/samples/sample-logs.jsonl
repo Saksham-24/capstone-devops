@@ -1,0 +1,4 @@
+{"ts": "2026-11-23T14:09:10", "level": "INFO", "event": "request", "version": "1.1.0-faulty", "method": "GET", "path": "/api/tasks", "status": 500, "duration_ms": 0.16}
+{"ts": "2026-11-23T14:09:11", "level": "ERROR", "event": "request", "version": "1.1.0-faulty", "method": "GET", "path": "/api/tasks", "status": 500, "duration_ms": 0.08}
+{"ts": "2026-11-23T14:10:15", "level": "INFO", "event": "request", "version": "1.1.0", "method": "GET", "path": "/api/tasks", "status": 200, "duration_ms": 4.21}
+{"ts": "2026-11-23T14:10:18", "level": "INFO", "event": "request", "version": "1.1.0", "method": "POST", "path": "/api/tasks", "status": 201, "duration_ms": 6.84}

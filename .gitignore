@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+reports/
+.venv/
+venv/
+*.db
+.env
+backups/
+offsite_backups/
+vault-data/
+vault-audit.log
+.terraform/
+*.tfstate
+*.tfstate.*

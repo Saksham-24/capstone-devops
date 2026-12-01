@@ -1,0 +1,47 @@
+groups:
+  - name: taskapi-slo
+    rules:
+      - record: taskapi:error_ratio:rate1m
+        expr: |
+          sum by (track) (rate(http_requests_total{status=~"5.."}[1m]))
+          /
+          sum by (track) (rate(http_requests_total[1m]))
+
+      - record: taskapi:latency_p95:rate1m
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (track, le) (rate(http_request_duration_seconds_bucket[1m]))
+          )
+
+      - alert: TaskApiHighErrorRate
+        expr: taskapi:error_ratio:rate1m > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.track }} error rate {{ $value | humanizePercentage }} > 5%"
+
+      - alert: TaskApiHighLatency
+        expr: taskapi:latency_p95:rate1m > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.track }} p95 latency {{ $value }}s > 500ms"
+
+      - alert: TaskApiTargetDown
+        expr: up{job=~"taskapi.*"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "pod {{ $labels.pod }} is not being scraped"
+
+      - alert: TaskApiNoStableReplicas
+        expr: count(up{job="taskapi-k8s", track="stable"} == 1) < 2
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "fewer than 2 healthy stable pods"

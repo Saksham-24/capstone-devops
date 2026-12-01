@@ -1,0 +1,62 @@
+---
+- name: Install required system and container packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - git
+      - docker.io
+      - python3-pip
+      - ufw
+    state: present
+    update_cache: true
+
+- name: Ensure Docker daemon is running and enabled
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Harden SSH configuration (disable root login and password auth)
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "{{ item.regexp }}"
+    line: "{{ item.line }}"
+  loop:
+    - { regexp: "^#?PermitRootLogin", line: "PermitRootLogin no" }
+    - { regexp: "^#?PasswordAuthentication", line: "PasswordAuthentication no" }
+  notify: Restart sshd
+
+- name: Allow SSH, HTTP, and NodePort traffic via UFW
+  community.general.ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop:
+    - "22"
+    - "80"
+    - "30080"
+
+- name: Check out Capstone platform repository
+  ansible.builtin.git:
+    repo: "{{ repo_url }}"
+    dest: "{{ platform_dir }}"
+    version: main
+
+- name: Ensure Kubernetes namespace exists
+  ansible.builtin.command:
+    cmd: kubectl create namespace {{ k8s_namespace }} --dry-run=client -o yaml | kubectl apply -f -
+  changed_when: false
+
+- name: Apply declarative Kubernetes manifests via Kustomize
+  ansible.builtin.command:
+    cmd: kubectl apply -k {{ platform_dir }}/gitops
+  changed_when: true
+
+- name: Wait for PostgreSQL StatefulSet and Task API rollout
+  ansible.builtin.command:
+    cmd: "{{ item }}"
+  loop:
+    - kubectl -n {{ k8s_namespace }} rollout status statefulset/postgres --timeout=120s
+    - kubectl -n {{ k8s_namespace }} rollout status deployment/taskapi-stable --timeout=120s
+  changed_when: false

@@ -1,0 +1,10 @@
+# HELP http_requests_total Total HTTP requests served by taskapi
+# TYPE http_requests_total counter
+http_requests_total{method="GET",path="/api/tasks",status="200",version="1.1.0"} 2544.0
+http_requests_total{method="GET",path="/api/tasks",status="500",version="1.1.0-faulty"} 42.0
+# HELP http_request_duration_seconds HTTP request latency in seconds
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{le="0.05",method="GET",path="/api/tasks",version="1.1.0"} 2410.0
+http_request_duration_seconds_bucket{le="0.1",method="GET",path="/api/tasks",version="1.1.0"} 2539.0
+http_request_duration_seconds_bucket{le="+Inf",method="GET",path="/api/tasks",version="1.1.0"} 2544.0
+http_request_duration_seconds_count{method="GET",path="/api/tasks",version="1.1.0"} 2544.0
